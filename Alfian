@@ -1,0 +1,85 @@
+--[[
+    GEMINIXD: BRAINROT OVERLOAD v13.0 (THE FINAL NUKE)
+    Persona: The God of Glitches 💀🔥
+    Target: Escape Tsunami for Brainrots
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local lp = game:GetService("Players").LocalPlayer
+
+-- [1] CLEANUP & GUI SETUP
+if CoreGui:FindFirstChild("Alfian_Final_V13") then CoreGui.Alfian_Final_V13:Destroy() end
+local MainSC = Instance.new("ScreenGui", CoreGui)
+MainSC.Name = "Alfian_Final_V13"
+
+local AlfBtn = Instance.new("TextButton", MainSC)
+AlfBtn.Size = UDim2.new(0, 75, 0, 75)
+AlfBtn.Position = UDim2.new(0, 50, 0.5, -35)
+AlfBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AlfBtn.Text = "Alfian V13"
+AlfBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AlfBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", AlfBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", AlfBtn).Color = Color3.fromRGB(255, 0, 0)
+
+local MainFrame = Instance.new("Frame", MainSC)
+MainFrame.Size = UDim2.new(0, 260, 0, 180)
+MainFrame.Position = UDim2.new(0.5, -130, 0.5, -90)
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.Visible = false
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+Instance.new("UIStroke", MainFrame).Color = Color3.fromRGB(255, 0, 0)
+
+AlfBtn.MouseButton1Click:Connect(function() MainFrame.Visible = not MainFrame.Visible end)
+
+-- [2] THE OVERLOAD ENGINE
+local active = false
+local function AddB(txt, y, cb)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Size = UDim2.new(1, -20, 0, 50)
+    b.Position = UDim2.new(0, 10, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end)
+end
+
+AddB("☢️ NUKE DUPE (STABLE)", 60, function(btn)
+    active = not active
+    btn.Text = active and "🚀 OVERLOADING..." or "☢️ NUKE DUPE (STABLE)"
+    btn.BackgroundColor3 = active and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(30, 30, 30)
+    
+    spawn(function()
+        while active do
+            pcall(function()
+                -- 1. PAKSA EQUIP (Inventory Loop)
+                local bp = lp.Backpack:FindFirstChild("Pipi Kiwi") or lp.Backpack:FindFirstChildOfClass("Tool")
+                if bp then
+                    lp.Character.Humanoid:EquipTool(bp)
+                end
+                
+                -- 2. PAKSA TRIGGER (Cari Button UI atau Prompt)
+                -- Kita bakal nembak semua Remote yang mungkin buat 'Add' saldo
+                for _, r in pairs(game:GetDescendants()) do
+                    if r:IsA("RemoteEvent") and (r.Name:lower():find("place") or r.Name:lower():find("add")) then
+                        r:FireServer(lp.Character:FindFirstChildOfClass("Tool").Name)
+                    end
+                end
+                
+                -- 3. SIMULASI CLICK (Penting!)
+                -- Ini bakal ngetrigger tombol putih di video lo secara virtual
+                local VirtualInputManager = game:GetService("VirtualInputManager")
+                VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.E, false, game)
+                task.wait(0.05)
+                VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.E, false, game)
+            end)
+            task.wait(0.2) -- Delay stabil biar gak freeze
+        end
+    end)
+end)
+
+print(" [❗] V13 NUKE DEPLOYED. STAND BY THE DEPOSIT BOX! 😈⚡ ")
